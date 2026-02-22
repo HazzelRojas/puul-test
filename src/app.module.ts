@@ -20,8 +20,11 @@ import { Task } from './tasks/task.entity';
         type: 'postgres',
         url: configService.get<string>('DATABASE_URL'),
         entities: [User, Task],
-        synchronize: configService.get<string>('NODE_ENV') !== 'production', // ¡Cuidado en producción!
-        ssl: configService.get<string>('NODE_ENV') === 'production' ? { rejectUnauthorized: false } : false,
+        synchronize: configService.get<string>('NODE_ENV') !== 'production',
+        ssl:
+          configService.get<string>('NODE_ENV') === 'production'
+            ? { rejectUnauthorized: false }
+            : false,
       }),
     }),
     UsersModule,
@@ -30,4 +33,4 @@ import { Task } from './tasks/task.entity';
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
