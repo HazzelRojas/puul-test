@@ -1,7 +1,8 @@
 import { DataSource } from 'typeorm';
 import { faker } from '@faker-js/faker';
 import { User, UserRole } from './users/user.entity';
-import { Task, TaskStatus } from './tasks/task.entity';
+import { Task } from './tasks/task.entity';
+import { TaskStatus } from './shared/enums/task-status.enum';
 import * as dotenv from 'dotenv';
 
 // Cargar variables de entorno (por si se ejecuta fuera de Nest)
@@ -17,7 +18,7 @@ const AppDataSource = new DataSource({
   url: process.env.DATABASE_URL,
   ssl:
     process.env.DATABASE_URL?.includes('supabase') ||
-    process.env.DATABASE_URL?.includes('railway')
+      process.env.DATABASE_URL?.includes('railway')
       ? { rejectUnauthorized: false }
       : false,
   entities: [User, Task],
@@ -102,4 +103,4 @@ async function runSeed() {
   }
 }
 
-runSeed();
+runSeed().catch((error) => console.error('Error no manejado en seed:', error));
